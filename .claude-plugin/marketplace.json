@@ -1,0 +1,5 @@
+{
+  "name": "ci-watchtower",
+  "owner": { "name": "Eugene Soloviov" },
+  "plugins": [{ "name": "ci-watchtower", "source": "./" }]
+}

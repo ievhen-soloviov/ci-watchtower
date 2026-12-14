@@ -1,0 +1,37 @@
+{
+  "name": "ci-watchtower",
+  "version": "0.1.0",
+  "description": "Watches TeamCity build chains, GitLab pipelines, Bedrock ingestion jobs and Codex companion jobs in a pane, and tells the model when they finish so it never polls",
+  "author": {
+    "name": "Eugene Soloviov"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/ievhen-soloviov/ci-watchtower",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "pollSeconds": {
+      "type": "number",
+      "title": "Poll interval (seconds)",
+      "description": "How often running watches are refreshed",
+      "default": 30
+    },
+    "binPath": {
+      "type": "string",
+      "title": "PATH for CLI calls",
+      "description": "Where teamcity, glab and aws are found when the mod runs them (macOS and Linux Homebrew by default)",
+      "default": "/opt/homebrew/bin:/home/linuxbrew/.linuxbrew/bin:/usr/local/bin:/usr/bin:/bin"
+    },
+    "awsRegion": {
+      "type": "string",
+      "title": "Default AWS region",
+      "description": "Region for Bedrock ingestion jobs when a watch names none; empty uses the AWS CLI's own region",
+      "default": ""
+    },
+    "gitlabHosts": {
+      "type": "string",
+      "title": "GitLab hosts",
+      "description": "Comma-separated GitLab hosts whose git pushes are watched automatically, e.g. gitlab.com,gitlab.example.com",
+      "default": "gitlab.com"
+    }
+  }
+}
